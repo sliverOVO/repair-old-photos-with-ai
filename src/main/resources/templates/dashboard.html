@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{ui.dashboard.title}">Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/main.css(v=${#dates.createNow().time})}">
+</head>
+<body>
+<div class="page">
+    <div class="container">
+        <div class="toolbar">
+            <h2 th:text="#{ui.dashboard.heading}">Heading</h2>
+            <div class="inline-links">
+                <a href="/history" th:text="#{ui.dashboard.history}">History</a>
+                <a href="/logout" th:text="#{ui.dashboard.logout}">Logout</a>
+            </div>
+        </div>
+
+        <div class="hero">
+            <h3 th:text="#{ui.dashboard.hero.title}">Hero</h3>
+            <p class="sub" th:text="#{ui.dashboard.hero.desc}">Desc</p>
+            <div class="grid-3">
+                <div class="mini-card"><strong th:text="#{ui.dashboard.m1.title}">M1</strong><p th:text="#{ui.dashboard.m1.desc}">D1</p></div>
+                <div class="mini-card"><strong th:text="#{ui.dashboard.m2.title}">M2</strong><p th:text="#{ui.dashboard.m2.desc}">D2</p></div>
+                <div class="mini-card"><strong th:text="#{ui.dashboard.m3.title}">M3</strong><p th:text="#{ui.dashboard.m3.desc}">D3</p></div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <form action="/repair/upload" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" accept="image/*" required>
+                <button class="btn" type="submit" th:text="#{ui.dashboard.upload}">Upload</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

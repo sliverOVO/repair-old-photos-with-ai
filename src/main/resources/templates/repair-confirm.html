@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{ui.confirm.title}">Confirm</title>
+    <link rel="stylesheet" th:href="@{/css/main.css(v=${#dates.createNow().time})}">
+</head>
+<body>
+<div class="page">
+    <div class="container">
+        <div class="toolbar">
+            <h2 th:text="#{ui.confirm.heading}">Heading</h2>
+            <a href="/dashboard" th:text="#{ui.common.back.dashboard}">Back</a>
+        </div>
+
+        <div class="panel">
+            <p><strong th:text="#{ui.confirm.filename}">Filename:</strong> <span th:text="${record.originalFilename}"></span></p>
+            <p><strong th:text="#{ui.confirm.suggestion}">Suggestion:</strong></p>
+            <p th:text="${record.aiSuggestion}"></p>
+        </div>
+
+        <h3 th:text="#{ui.confirm.choose}">Choose</h3>
+        <form th:action="@{'/repair/execute/' + ${record.id}}" method="post">
+            <label>
+                <input type="checkbox" name="modules" value="GLOBAL_FIX" th:checked="${recommendedModules.contains('GLOBAL_FIX')}">
+                <span th:text="#{ui.confirm.m1}">M1</span>
+            </label><br>
+            <label>
+                <input type="checkbox" name="modules" value="QUALITY_ENHANCE" th:checked="${recommendedModules.contains('QUALITY_ENHANCE')}">
+                <span th:text="#{ui.confirm.m2}">M2</span>
+            </label><br>
+            <label>
+                <input type="checkbox" name="modules" value="COLORIZE" th:checked="${recommendedModules.contains('COLORIZE')}">
+                <span th:text="#{ui.confirm.m3}">M3</span>
+            </label><br>
+            <button class="btn" type="submit" th:text="#{ui.confirm.submit}">Start</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{ui.login.title}">Login</title>
+    <link rel="stylesheet" th:href="@{/css/main.css(v=${#dates.createNow().time})}">
+</head>
+<body>
+<div class="page">
+    <div class="container auth-card">
+        <div class="hero">
+            <h3 th:text="#{ui.login.hero.title}">Hero title</h3>
+            <p class="sub" th:text="#{ui.login.hero.desc}">Hero desc</p>
+        </div>
+
+        <h2 th:text="#{ui.login.heading}">Login</h2>
+        <form th:action="@{/login}" method="post" th:object="${loginRequest}">
+            <div><input type="text" th:field="*{username}" th:placeholder="#{ui.login.username}"></div>
+            <div><input type="password" th:field="*{password}" th:placeholder="#{ui.login.password}"></div>
+            <button class="btn" type="submit" th:text="#{ui.login.submit}">Login</button>
+        </form>
+
+        <div class="inline-links">
+            <a href="/register" th:text="#{ui.login.to.register}">Register</a>
+        </div>
+        <p class="error" th:text="${error}"></p>
+    </div>
+</div>
+</body>
+</html>

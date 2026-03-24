@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{ui.result.title}">Result</title>
+    <link rel="stylesheet" th:href="@{/css/main.css(v=${#dates.createNow().time})}">
+</head>
+<body>
+<div class="page">
+    <div class="container">
+        <h2 th:text="#{ui.result.heading}">Done</h2>
+
+        <div class="panel">
+            <p>
+                <strong th:text="#{ui.result.status}">Status:</strong>
+                <span class="badge badge-success" th:if="${record.status.name() == 'COMPLETED'}" th:text="#{ui.status.completed}">Completed</span>
+                <span class="badge badge-warn" th:if="${record.status.name() == 'PROCESSING'}" th:text="#{ui.status.processing}">Processing</span>
+                <span class="badge badge-fail" th:if="${record.status.name() == 'FAILED'}" th:text="#{ui.status.failed}">Failed</span>
+                <span class="badge" th:if="${record.status.name() != 'COMPLETED' and record.status.name() != 'PROCESSING' and record.status.name() != 'FAILED'}" th:text="${record.status}"></span>
+            </p>
+            <p><strong th:text="#{ui.result.modules}">Modules:</strong> <span th:text="${record.appliedModules}"></span></p>
+        </div>
+
+        <div class="panel" th:if="${drawMessage != null}">
+            <span class="sub" th:text="${drawMessage}"></span>
+        </div>
+
+        <div class="preview-grid">
+            <div class="preview-card">
+                <h3 th:text="#{ui.result.preview.original}">Original</h3>
+                <img class="preview-image" th:src="@{'/preview/' + ${record.id} + '/original'}" alt="original">
+            </div>
+            <div class="preview-card">
+                <h3 th:text="#{ui.result.preview.repaired}">Repaired</h3>
+                <img class="preview-image" th:if="${record.repairedPath != null}" th:src="@{'/preview/' + ${record.id} + '/repaired'}" alt="repaired">
+                <p class="sub" th:if="${record.repairedPath == null}" th:text="#{ui.result.preview.empty}">No preview</p>
+            </div>
+        </div>
+
+        <div class="inline-links">
+            <a class="btn btn-inline" th:href="@{'/download/' + ${record.id}}" th:text="#{ui.result.download}">Download</a>
+            <a href="/dashboard" th:text="#{ui.common.back.dashboard}">Back</a>
+            <a href="/history" th:text="#{ui.result.history}">History</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

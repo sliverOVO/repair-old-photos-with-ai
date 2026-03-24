@@ -1,0 +1,2 @@
+﻿DROP DATABASE IF EXISTS photo_ai_repair;
+CREATE DATABASE photo_ai_repair DEFAULT CHARACTER SET utf8mb4;

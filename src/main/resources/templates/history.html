@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{ui.history.title}">History</title>
+    <link rel="stylesheet" th:href="@{/css/main.css(v=${#dates.createNow().time})}">
+</head>
+<body>
+<div class="page">
+    <div class="container">
+        <div class="toolbar">
+            <h2 th:text="#{ui.history.heading}">History</h2>
+            <a href="/dashboard" th:text="#{ui.common.back.dashboard}">Back</a>
+        </div>
+
+        <div class="panel">
+            <label for="statusFilter"><strong th:text="#{ui.history.filter}">Filter:</strong></label>
+            <select id="statusFilter" style="max-width: 220px;" onchange="filterRows()">
+                <option value="ALL" th:text="#{ui.filter.all}">ALL</option>
+                <option value="COMPLETED" th:text="#{ui.status.completed}">Completed</option>
+                <option value="PROCESSING" th:text="#{ui.status.processing}">Processing</option>
+                <option value="FAILED" th:text="#{ui.status.failed}">Failed</option>
+                <option value="ANALYZED" th:text="#{ui.status.analyzed}">Analyzed</option>
+                <option value="UPLOADED" th:text="#{ui.status.uploaded}">Uploaded</option>
+            </select>
+        </div>
+
+        <table class="table" id="historyTable">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th th:text="#{ui.history.filename}">Filename</th>
+                <th th:text="#{ui.history.suggestion}">Suggestion</th>
+                <th th:text="#{ui.history.status}">Status</th>
+                <th th:text="#{ui.history.created}">Created</th>
+                <th th:text="#{ui.history.action}">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${records}" th:attr="data-status=${r.status}">
+                <td th:text="${r.id}"></td>
+                <td th:text="${r.originalFilename}"></td>
+                <td th:text="${r.displaySuggestion}"></td>
+                <td>
+                    <span class="badge badge-success" th:if="${r.status.name() == 'COMPLETED'}" th:text="#{ui.status.completed}">Completed</span>
+                    <span class="badge badge-warn" th:if="${r.status.name() == 'PROCESSING'}" th:text="#{ui.status.processing}">Processing</span>
+                    <span class="badge badge-fail" th:if="${r.status.name() == 'FAILED'}" th:text="#{ui.status.failed}">Failed</span>
+                    <span class="badge" th:if="${r.status.name() == 'ANALYZED'}" th:text="#{ui.status.analyzed}">Analyzed</span>
+                    <span class="badge" th:if="${r.status.name() == 'UPLOADED'}" th:text="#{ui.status.uploaded}">Uploaded</span>
+                    <span class="badge" th:if="${r.status.name() != 'COMPLETED' and r.status.name() != 'PROCESSING' and r.status.name() != 'FAILED' and r.status.name() != 'ANALYZED' and r.status.name() != 'UPLOADED'}" th:text="${r.status}"></span>
+                </td>
+                <td th:text="${r.createdAt}"></td>
+                <td><a th:if="${r.repairedPath != null}" th:href="@{'/download/' + ${r.id}}" th:text="#{ui.history.download}">Download</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function filterRows() {
+        const filter = document.getElementById('statusFilter').value;
+        const rows = document.querySelectorAll('#historyTable tbody tr');
+        rows.forEach(row => {
+            const status = row.getAttribute('data-status');
+            row.style.display = (filter === 'ALL' || status === filter) ? '' : 'none';
+        });
+    }
+</script>
+</body>
+</html>

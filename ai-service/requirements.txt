@@ -1,0 +1,10 @@
+﻿fastapi==0.115.6
+uvicorn==0.32.1
+python-multipart==0.0.18
+pillow==11.0.0
+numpy==1.26.4
+opencv-python==4.10.0.84
+basicsr==1.4.2
+realesrgan==0.3.0
+torch==2.2.2
+torchvision==0.17.2

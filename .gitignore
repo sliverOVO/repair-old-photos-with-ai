@@ -1,0 +1,6 @@
+﻿.idea/
+*.iml
+target/
+data/
+ai-service/.venv/
+ai-service/data/
